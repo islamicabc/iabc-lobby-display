@@ -138,8 +138,7 @@ function configFromCSV(csvText, baseCfg) {
   if (settings.donateurl) f.donateUrl = settings.donateurl;
   if (settings.zelleinfo) f.zelleInfo = settings.zelleinfo;
   if (settings.note) f.note = settings.note;
-  const keep = cats.filter(c => !/^adv(anced|\.)?\s*tuition$/i.test(String(c.label).trim()));
-  if (keep.length) f.categories = keep;
+  if (cats.length) f.categories = cats;
   }
   f.donations = [];                      // never sourced from the public sheet
   out.fundraising = f;

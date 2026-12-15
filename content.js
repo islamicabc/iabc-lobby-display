@@ -112,6 +112,7 @@ const config = {
       { label: "Cash",             amount: 0, color: "#0f9d58" },
       { label: "Pledges",          amount: 0, color: "#3fb6e8" },
       { label: "Loans",            amount: 0, color: "#f28b20" },
+      { label: "Advanced Tuition", amount: 0, color: "#f4d924" },
     ],
 
     //  Balance (the red slice) = goal minus the amounts above. Automatic.

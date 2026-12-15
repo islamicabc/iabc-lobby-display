@@ -1320,7 +1320,7 @@ class Component extends DCLogic {
         h("div", { style: { fontWeight: 700, fontSize: 17, letterSpacing: "0.08em", textTransform: "uppercase", color: BROWN, textAlign: "center" } }, "First Milestone \u00b7 Sept \u2013 Dec 2026"),
         h("div", { style: { fontWeight: 800, fontSize: 32, letterSpacing: "-0.01em", lineHeight: 1.05, marginBottom: 2 } }, f.unit + ms.goal.toLocaleString() + " by December"),
         (() => { const sl = F.slices(fm); return h("div", { style: { width: "100%", display: "flex", alignItems: "center", flexDirection: "column", justifyContent: "center", gap: 6, padding: "0 10px" } },
-          F.donut(h, sl.raised > 0 ? sl.all : [], fm.goal, 300, F.centerBlock(h, fm, sl, 0.74), fm.hole, "drop-shadow(0 3px 6px rgba(0,0,0,.35))"), h("div", { style: { width: "100%" } }, F.legend(h, sl, 0.66, true))); })());
+          F.donut(h, sl.raised > 0 ? sl.all : [], fm.goal, sl.cats.length > 3 ? 260 : 300, F.centerBlock(h, fm, sl, sl.cats.length > 3 ? 0.65 : 0.74), fm.hole, "drop-shadow(0 3px 6px rgba(0,0,0,.35))"), h("div", { style: { width: "100%" } }, F.legend(h, sl, 0.66, true))); })());
       // Left: leaderboard top-to-bottom. Right: Phase I → dinner → donut.
       return wrap(h("div", { style: { width: "100%", height: "100%", display: "grid", gridTemplateColumns: "minmax(0,1.8fr) minmax(0,1fr)", gap: 22, padding: 20,
           fontFamily: "'Public Sans',sans-serif", color: NAVY, overflow: "hidden", boxSizing: "border-box" } },

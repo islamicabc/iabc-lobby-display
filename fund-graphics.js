@@ -107,9 +107,10 @@
     const k = scale || 1;
     return h("div", { style: grid ? { display: "grid", gridTemplateColumns: "repeat(2, minmax(0,1fr))", gap: 8 * k, width: "100%" } : { display: "flex", flexDirection: "column", gap: 13 * k, minWidth: 340 * k } },
       sl.all.map((s, i) => h("div", { key: i, style: { display: "flex", alignItems: "center", gap: 14 * k, padding: 11 * k + "px " + 16 * k + "px", borderRadius: 11 * k,
-          background: s.isBalance ? "var(--red,#e8362a)" : "var(--surf2,rgba(255,255,255,.05))", border: s.isBalance ? "1px solid var(--red,#e8362a)" : "1px solid var(--line1,rgba(255,255,255,.08))", boxShadow: s.isBalance ? "0 " + 4 * k + "px " + 16 * k + "px rgba(0,0,0,.28)" : "none" } },
+          background: s.isBalance ? "var(--red,#e8362a)" : "var(--surf2,rgba(255,255,255,.05))", border: s.isBalance ? "1px solid var(--red,#e8362a)" : "1px solid var(--line1,rgba(255,255,255,.08))", boxShadow: s.isBalance ? "0 " + 4 * k + "px " + 16 * k + "px rgba(0,0,0,.28)" : "none",
+          gridColumn: grid && s.isBalance && sl.all.length % 2 ? "1 / -1" : undefined } },
         h("div", { style: { width: 13 * k, height: 30 * k, borderRadius: 3 * k, background: s.isBalance ? "#ffffff" : s.color, flex: "none" } }),
-        h("div", { style: { fontSize: 23 * k, fontWeight: s.isBalance ? 800 : 600, color: s.isBalance ? "#ffffff" : P.ink, flex: 1 } }, s.label),
+        h("div", { style: { fontSize: 23 * k, fontWeight: s.isBalance ? 800 : 600, color: s.isBalance ? "#ffffff" : P.ink, flex: 1 } }, grid ? String(s.label).replace(/^Advanced Tuition$/i, "Adv. Tuition") : s.label),
         h("div", { style: { fontSize: (s.isBalance ? 28 : 25) * k, fontWeight: 800, color: s.isBalance ? "#ffffff" : P.ink, fontVariantNumeric: "tabular-nums" } }, "$" + s.amount.toLocaleString()))));
   }
 
