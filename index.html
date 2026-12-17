@@ -1318,7 +1318,7 @@ class Component extends DCLogic {
           d.tickets.map((t, i) => h("span", { key: i, style: { background: "rgba(255,255,255,.9)", border: "1.3px solid rgba(30,58,95,.4)", borderRadius: 999, padding: "5px 16px", fontSize: 21, fontWeight: 700, color: "#1E3A5F" } }, t))) : null) : null;
       const donutBlock = h("div", { style: { flex: "1 1 auto", minHeight: 0, minWidth: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 4, overflow: "hidden" } },
         h("div", { style: { fontWeight: 700, fontSize: 17, letterSpacing: "0.08em", textTransform: "uppercase", color: BROWN, textAlign: "center" } }, "First Milestone \u00b7 Sept \u2013 Dec 2026"),
-        h("div", { style: { fontWeight: 800, fontSize: 32, letterSpacing: "-0.01em", lineHeight: 1.05, marginBottom: 2 } }, f.unit + ms.goal.toLocaleString() + " by December"),
+        h("div", { style: { fontWeight: 800, fontSize: 32, letterSpacing: "-0.01em", lineHeight: 1.05, marginBottom: 2 } }, f.unit + ms.goal.toLocaleString() + " by December 31st"),
         (() => { const sl = F.slices(fm); return h("div", { style: { width: "100%", display: "flex", alignItems: "center", flexDirection: "column", justifyContent: "center", gap: 6, padding: "0 10px" } },
           F.donut(h, sl.raised > 0 ? sl.all : [], fm.goal, sl.cats.length > 3 ? 260 : 300, F.centerBlock(h, fm, sl, sl.cats.length > 3 ? 0.65 : 0.74), fm.hole, "drop-shadow(0 3px 6px rgba(0,0,0,.35))"), h("div", { style: { width: "100%" } }, F.legend(h, sl, 0.66, true))); })());
       // Left: leaderboard top-to-bottom. Right: Phase I → dinner → donut.
